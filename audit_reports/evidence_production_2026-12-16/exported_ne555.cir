@@ -1,0 +1,15 @@
+* NexPCB Pro v1.0.0 - Standard SPICE3 Netlist: Dao Động 555 PWM
+* Compatible with ngspice / LTspice / SPICE3F5
+
+VCC1 VCC1_1 0 DC 9
+R1 VCC1_1 R1_2 1k
+R2 R1_2 R2_2 4.7k
+C1 R2_2 0 100n
+* BEHAVIORAL_ELEMENT U1 type=NE555 nodes=R2_2,R2_2,R1_2,U1_OUT,U1_CTRL,VCC1_1,VCC1_1,0 value="NE555 1.4kHz"
+R3 U1_OUT R3_2 470
+D_LED1 R3_2 0 D_LED
+
+.model D_LED D(Is=1e-18 N=2.0 Rs=2.0)
+
+.tran 1m 50m
+.end

@@ -1,0 +1,119 @@
+﻿INSTRUMENTATION_STATUS: class=com.nexpcb.pro.PcbTouchGestureInstrumentedTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=
+com.nexpcb.pro.PcbTouchGestureInstrumentedTest:
+INSTRUMENTATION_STATUS: test=dragFootprint_movesPcbPlacementOnly_snappedToGrid
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.nexpcb.pro.PcbTouchGestureInstrumentedTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=dragFootprint_movesPcbPlacementOnly_snappedToGrid
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.nexpcb.pro.PcbTouchGestureInstrumentedTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=pinchZoomOut_keepsBoardVisibleAndInteractive
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.nexpcb.pro.PcbTouchGestureInstrumentedTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<6> but was:<1>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.nexpcb.pro.PcbTouchGestureInstrumentedTest.pinchZoomOut_keepsBoardVisibleAndInteractive(PcbTouchGestureInstrumentedTest.kt:139)
+
+INSTRUMENTATION_STATUS: stream=
+Error in pinchZoomOut_keepsBoardVisibleAndInteractive(com.nexpcb.pro.PcbTouchGestureInstrumentedTest):
+java.lang.AssertionError: expected:<6> but was:<1>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.nexpcb.pro.PcbTouchGestureInstrumentedTest.pinchZoomOut_keepsBoardVisibleAndInteractive(PcbTouchGestureInstrumentedTest.kt:139)
+
+INSTRUMENTATION_STATUS: test=pinchZoomOut_keepsBoardVisibleAndInteractive
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.nexpcb.pro.PcbTouchGestureInstrumentedTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=boxSelect_selectsAllFootprintsInsideRectangle
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.nexpcb.pro.PcbTouchGestureInstrumentedTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 3000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at com.nexpcb.pro.PcbTouchGestureInstrumentedTest.boxSelect_selectsAllFootprintsInsideRectangle(PcbTouchGestureInstrumentedTest.kt:87)
+
+INSTRUMENTATION_STATUS: stream=
+Error in boxSelect_selectsAllFootprintsInsideRectangle(com.nexpcb.pro.PcbTouchGestureInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 3000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at com.nexpcb.pro.PcbTouchGestureInstrumentedTest.boxSelect_selectsAllFootprintsInsideRectangle(PcbTouchGestureInstrumentedTest.kt:87)
+
+INSTRUMENTATION_STATUS: test=boxSelect_selectsAllFootprintsInsideRectangle
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.nexpcb.pro.PcbTouchGestureInstrumentedTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=oneFingerPan_onEmptyArea_shiftsViewport
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.nexpcb.pro.PcbTouchGestureInstrumentedTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=oneFingerPan_onEmptyArea_shiftsViewport
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.nexpcb.pro.PcbTouchGestureInstrumentedTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=routeTrack_padToPad_assignsNetAndRemovesAirwire
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.nexpcb.pro.PcbTouchGestureInstrumentedTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=routeTrack_padToPad_assignsNetAndRemovesAirwire
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 11.898
+There were 2 failures:
+1) pinchZoomOut_keepsBoardVisibleAndInteractive(com.nexpcb.pro.PcbTouchGestureInstrumentedTest)
+java.lang.AssertionError: expected:<6> but was:<1>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.nexpcb.pro.PcbTouchGestureInstrumentedTest.pinchZoomOut_keepsBoardVisibleAndInteractive(PcbTouchGestureInstrumentedTest.kt:139)
+2) boxSelect_selectsAllFootprintsInsideRectangle(com.nexpcb.pro.PcbTouchGestureInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 3000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at com.nexpcb.pro.PcbTouchGestureInstrumentedTest.boxSelect_selectsAllFootprintsInsideRectangle(PcbTouchGestureInstrumentedTest.kt:87)
+
+FAILURES!!!
+Tests run: 5,  Failures: 2
+
+
+INSTRUMENTATION_CODE: -1

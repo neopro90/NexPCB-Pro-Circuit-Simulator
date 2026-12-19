@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Pocket Electrical Drawing (PED) - Mobile Prototype</title>
+  <style>
+    :root {
+      --bg-dark: #070b14;
+      --bg-card: #0f172a;
+      --border-color: #1e293b;
+      --border-subtle: #162032;
+      --primary: #38bdf8;
+      --primary-dim: #0284c7;
+      --accent-green: #10b981;
+      --accent-purple: #8b5cf6;
+      --accent-amber: #f59e0b;
+      --accent-red: #ef4444;
+      --wire-color: #0284c7;
+      --wire-active: #38bdf8;
+      --text-main: #f1f5f9;
+      --text-sub: #94a3b8;
+      --text-dim: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      background-color: #020617;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      padding: 8px;
+    }
+
+    /* BẢNG ĐIỀU KHIỂN VIEWPORT TRÊN PC */
+    #desktop-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      background: #0f172a;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid #1e293b;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+      z-index: 100;
+    }
+
+    .ctrl-btn {
+      background: #1e293b;
+      color: #94a3b8;
+      border: 1px solid #334155;
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s;
+    }
+
+    .ctrl-btn:hover {
+      background: #334155;
+      color: #38bdf8;
+    }
+
+    .ctrl-btn.active {
+      background: #0284c7;
+      border-color: #38bdf8;
+      color: white;
+    }
+
+    /* KHUNG THIẾT BỊ SMARTPHONE */
+    #phone-wrapper {
+      position: relative;
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.95), 0 0 35px rgba(2, 132, 199, 0.15);
+      border-radius: 44px;
+      padding: 10px;
+      background: linear-gradient(145deg, #1e293b, #0f172a, #090e17);
+      border: 3.5px solid #334155;
+    }
+
+    .portrait-mode {
+      width: 375px;
+      height: 760px;
+    }
+
+    .landscape-mode {
+      width: 820px;
+      height: 400px;
+    }
+
+    #phone-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: var(--bg-dark);
+      border-radius: 34px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Camera đục lỗ */
+    .punch-hole {
+      position: absolute;
+      background: #000;
+      border-radius: 20px;
+      z-index: 1000;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .portrait-mode .punch-hole {
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 22px;
+    }
+
+    .landscape-mode .punch-hole {
+      top: 50%;
+      left: 8px;
+      transform: translateY(-50%);
+      width: 22px;
+      height: 65px;
+    }
+
+    .punch-lens {
+      width: 8px;
+      height: 8px;
+      background: #040812;
+      border-radius: 50%;
+      border: 1px solid #1e293b;
+    }
+
+    /* STATUS BAR ANDROID */
+    .status-bar {
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      font-size: 10px;
+      font-weight: 600;
+      color: #94a3b8;
+      z-index: 999;
+      background: rgba(7, 11, 20, 0.9);
+      backdrop-filter: blur(6px);
+      flex-shrink: 0;
+    }
+
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .home-bar {
+      position: absolute;
+      bottom: 5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 110px;
+      height: 3.5px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 10px;
+      z-index: 999;
+      pointer-events: none;
+    }
+
+    /* ========================================================
+       LỚP 1: MÀN HÌNH KHỞI ĐỘNG (DASHBOARD - CHỈ CÓ DỰ ÁN ĐÃ LƯU)
+       ======================================================== */
+    #view-dashboard {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 10px 14px 20px 14px;
+    }
+
+    .dash-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 4px;
+      margin-bottom: 12px;
+    }
+
+    .app-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.3);
+    }
+
+    .brand-text h1 {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .brand-text p {
+      font-size: 9px;
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    .icon-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      color: #94a3b8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .section-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .badge-count {
+      font-size: 9px;
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      color: #38bdf8;
+      padding: 2px 6px;
+      border-radius: 10px;
+    }
+
+    /* LƯỚI GRID 4x5 CHỈ CHỨA DỰ ÁN ĐÃ LƯU & DẤU CỘNG */
+    .grid-4x5 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      flex: 1;
+    }
+
+    .project-card {
+      aspect-ratio: 1 / 1.15;
+      background: var(--bg-card);
+      border: 1px solid #1e293b;
+      border-radius: 9px;
+      padding: 5px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .project-card:hover, .project-card:active {
+      border-color: var(--primary);
+      transform: translateY(-1.5px);
+      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.25);
+    }
+
+    /* DẤU CỘNG (+) TẠO MỚI */
+    .card-new {
+      background: rgba(2, 132, 199, 0.06);
+      border: 1.5px dashed var(--primary);
+    }
+
+    .plus-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(2, 132, 199, 0.2);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: bold;
+      margin-top: 4px;
+    }
+
+    .card-new span {
+      font-size: 8.5px;
+      font-weight: 700;
+      color: var(--primary);
+      text-align: center;
+      margin-bottom: 3px;
+    }
+
+    .card-thumb-schematic {
+      width: 100%;
+      height: 38px;
+      background: #070c17;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #141f33;
+    }
+
+    .card-title {
+      font-size: 8.5px;
+      font-weight: 700;
+      color: #e2e8f0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: center;
+      width: 100%;
+    }
+
+    .card-meta {
+      font-size: 7.5px;
+      color: #64748b;
+      text-align: center;
+      width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .slot-empty {
+      background: transparent;
+      border: 1px dashed #162032;
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .slot-empty span {
+      font-size: 8px;
+      color: #475569;
+      margin: auto;
+    }
+
+    /* ========================================================
+       LỚP 2: WORKSPACE 16:9 LANDSCAPE TOÀN MÀN HÌNH
+       ======================================================== */
+    #view-workspace {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      position: relative;
+      background: #070b14;
+    }
+
+    /* THANH HEADER ĐÚNG CHUẨN:
+       - 3/4 VÙNG BÊN TRÁI: SCROLL THƯ VIỆN LINH KIỆN
+       - 1/4 VÙNG BÊN PHẢI: CỤM NÚT CHỨC NĂNG (GRID, RUN, SAVE, CLOSE)
+    */
+    .workspace-header {
+      height: 40px;
+      background: #0b1120;
+      border-bottom: 1px solid #1e293b;
+      display: flex;
+      align-items: center;
+      padding: 0 6px;
+      z-index: 50;
+      gap: 6px;
+    }
+
+    /* 3/4 BÊN TRÁI: SCROLL THƯ VIỆN LINH KIỆN */
+    .header-left-scroll-library {
+      width: 75%;
+      flex: 3;
+      display: flex;
+      align-items: center;
+      overflow-x: auto;
+      gap: 5px;
+      padding-right: 6px;
+      border-right: 1px solid #1e293b;
+    }
+
+    .header-left-scroll-library::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-chip {
+      height: 27px;
+      padding: 0 8px;
+      border-radius: 6px;
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      color: #cbd5e1;
+      font-size: 9.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+
+    .cat-chip:hover, .cat-chip.active {
+      background: #0284c7;
+      border-color: #38bdf8;
+      color: white;
+    }
+
+    .cat-chip.btn-ai-lab {
+      background: #4338ca;
+      border-color: #6366f1;
+      color: white;
+    }
+
+    /* 1/4 BÊN PHẢI: CỤM NÚT CHỨC NĂNG HỆ THỐNG */
+    .header-right-action-buttons {
+      width: 25%;
+      min-width: 175px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 5px;
+      padding-left: 4px;
+    }
+
+    .action-btn {
+      width: 27px;
+      height: 27px;
+      border-radius: 6px;
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+
+    .action-btn:hover {
+      background: #1e293b;
+    }
+
+    .action-btn.btn-close:hover {
+      background: rgba(239, 68, 68, 0.2);
+      color: #ef4444;
+      border-color: #ef4444;
+    }
+
+    .btn-grid-toggle {
+      height: 27px;
+      padding: 0 6px;
+      border-radius: 6px;
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      color: #38bdf8;
+      font-size: 9.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* NÚT RUN SIMULATOR */
+    .btn-run-sim {
+      height: 27px;
+      padding: 0 10px;
+      border-radius: 6px;
+      background: #10b981;
+      border: none;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.35);
+      flex-shrink: 0;
+    }
+
+    .btn-run-sim.running {
+      background: #ef4444;
+      box-shadow: 0 2px 8px rgba(239, 68, 68, 0.4);
+    }
+
+    /* KHAY POPUP LINH KIỆN THẢ XUỐNG TỪ 3/4 TRÁI */
+    #catalog-drawer {
+      display: none;
+      position: absolute;
+      top: 40px;
+      left: 6px;
+      width: 70%;
+      background: rgba(11, 17, 32, 0.98);
+      backdrop-filter: blur(12px);
+      border: 1px solid #1e293b;
+      border-radius: 0 0 10px 10px;
+      padding: 8px;
+      z-index: 60;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(75px, 1fr));
+      gap: 6px;
+      max-height: 160px;
+      overflow-y: auto;
+    }
+
+    .comp-pick-card {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 6px;
+      padding: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .comp-pick-card:hover {
+      border-color: var(--primary);
+      background: #1e293b;
+    }
+
+    .comp-symbol-thumb {
+      width: 100%;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .comp-id-text {
+      font-size: 8.5px;
+      font-weight: 700;
+      color: #e2e8f0;
+      text-align: center;
+    }
+
+    .comp-sub-text {
+      font-size: 7.5px;
+      color: #64748b;
+      text-align: center;
+    }
+
+    /* ========================================================
+       CANVAS VẼ SCHEMATIC CHUẨN KỸ THUẬT ORCAD/PROTEUS
+       (LINH KIỆN NHỎ GỌN, NÉT VECTOR, KHÔNG CÓ KHUNG ĐỒ CHƠI)
+       ======================================================== */
+    .canvas-container {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-size: 16px 16px;
+      background-image: radial-gradient(circle, #1e293b 0.8px, transparent 0.8px);
+    }
+
+    .grid-dense {
+      background-size: 10px 10px;
+      background-image: radial-gradient(circle, #253347 0.8px, transparent 0.8px);
+    }
+    .grid-medium {
+      background-size: 16px 16px;
+      background-image: radial-gradient(circle, #1e293b 0.8px, transparent 0.8px);
+    }
+    .grid-sparse {
+      background-size: 26px 26px;
+      background-image: radial-gradient(circle, #1e293b 1px, transparent 1px);
+    }
+    .grid-none {
+      background-image: none;
+    }
+
+    .mode-indicator {
+      position: absolute;
+      top: 6px;
+      left: 10px;
+      background: rgba(11, 17, 32, 0.85);
+      border: 1px solid #1e293b;
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-size: 8.5px;
+      font-weight: 600;
+      color: #94a3b8;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      z-index: 10;
+    }
+
+    .mode-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .mode-indicator.sim-running .mode-dot {
+      background: #10b981;
+      box-shadow: 0 0 6px #10b981;
+      animation: blink 0.8s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    /* MẠCH SCHEMATIC GỌN GÀNG */
+    .circuit-workspace {
+      position: relative;
+      width: 620px;
+      height: 250px;
+    }
+
+    /* DÂY NỐI SCHEMATIC (ORTHOGONAL WIRES) */
+    .schematic-wire {
+      position: absolute;
+      background: #0284c7;
+      z-index: 2;
+    }
+
+    .junction-dot {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #0284c7;
+      transform: translate(-50%, -50%);
+      z-index: 3;
+    }
+
+    /* LINH KIỆN SCHEMATIC CHUẨN CÔNG NGHIỆP:
+       Thanh thoát, chữ nhỏ nét mảnh, không có card to đùng */
+    .cad-comp {
+      position: absolute;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 10;
+      padding: 2px;
+      border-radius: 4px;
+      transition: background 0.15s;
+    }
+
+    .cad-comp:hover {
+      background: rgba(2, 132, 199, 0.15);
+    }
+
+    .cad-comp.selected {
+      outline: 1px dashed #38bdf8;
+      background: rgba(2, 132, 199, 0.2);
+    }
+
+    .comp-ref {
+      font-size: 8px;
+      font-family: monospace;
+      font-weight: 700;
+      color: #38bdf8;
+      line-height: 1;
+    }
+
+    .comp-val {
+      font-size: 7.5px;
+      font-family: monospace;
+      color: #94a3b8;
+      line-height: 1;
+      margin-top: 1px;
+    }
+
+    /* CHẤM TRẠNG THÁI (DOT UX TRÊN ĐẦU LINH KIỆN) */
+    .telemetry-dot {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #38bdf8;
+      border: 1px solid #070b14;
+      box-shadow: 0 0 4px #38bdf8;
+    }
+
+    /* TELEMETRY FLOATING CHIP GỌN NHẸ CHO ĐIỆN THOẠI */
+    .telemetry-chip {
+      display: none;
+      position: absolute;
+      top: -70px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 145px;
+      background: rgba(7, 11, 20, 0.96);
+      border: 1px solid #0284c7;
+      border-radius: 7px;
+      padding: 5px 6px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      font-family: monospace;
+    }
+
+    .chip-header {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 2px;
+      margin-bottom: 3px;
+      font-size: 7.5px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .chip-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px 4px;
+      font-size: 7px;
+      color: #cbd5e1;
+    }
+
+    .chip-val {
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    /* HIỆU ỨNG MÔ PHỎNG */
+    /* LED phát quang thực tế */
+    .led-symbol-glow {
+      filter: drop-shadow(0 0 8px #10b981) drop-shadow(0 0 14px #10b981);
+    }
+
+    /* Motor quay */
+    .motor-rotor {
+      transform-origin: 16px 16px;
+    }
+    .motor-spinning .motor-rotor {
+      animation: spin-motor 0.35s linear infinite;
+    }
+    @keyframes spin-motor {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* RADIAL MENU NHỎ GỌN */
+    #radial-quick-menu {
+      display: none;
+      position: absolute;
+      background: rgba(11, 17, 32, 0.95);
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 3px;
+      gap: 3px;
+      z-index: 80;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+    }
+
+    .radial-btn {
+      padding: 3px 6px;
+      border-radius: 4px;
+      background: #1e293b;
+      border: none;
+      color: #e2e8f0;
+      font-size: 8.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .radial-btn:hover {
+      background: #0284c7;
+      color: white;
+    }
+
+    /* MODAL AI & LAB */
+    #modal-ai-lab {
+      display: none;
+      position: absolute;
+      top: 40px;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #070b14;
+      z-index: 90;
+      padding: 8px 12px;
+      flex-direction: column;
+    }
+
+    .modal-split {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      overflow: hidden;
+    }
+
+    .lab-col, .ai-col {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+
+    .workspace-footer {
+      height: 20px;
+      background: #070b14;
+      border-top: 1px solid #162032;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+      font-size: 8px;
+      color: #64748b;
+      z-index: 50;
+    }
+
+    /* RESPONSIVE TRÊN ĐIỆN THOẠI THẬT */
+    @media (max-width: 768px) {
+      #desktop-controls {
+        display: none !important;
+      }
+      body {
+        padding: 0 !important;
+        background: var(--bg-dark);
+      }
+      #phone-wrapper {
+        width: 100vw !important;
+        height: 100vh !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+      }
+      #phone-screen {
+        border-radius: 0 !important;
+      }
+      .punch-hole {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BẢNG ĐIỀU KHIỂN VIEWPORT (DÀNH CHO PC / LAPTOP) -->
+  <div id="desktop-controls">
+    <div style="font-size: 11px; font-weight: 700; color: #38bdf8; display: flex; align-items: center; gap: 5px;">
+      <span>📱</span> GIẢ LẬP ĐIỆN THOẠI:
+    </div>
+    <button onclick="setDeviceOrientation('portrait')" id="btn-ctrl-portrait" class="ctrl-btn active">
+      <span>📱</span> Màn Dọc (Mở App Grid 4x5)
+    </button>
+    <button onclick="setDeviceOrientation('landscape')" id="btn-ctrl-landscape" class="ctrl-btn">
+      <span>🔄</span> Xoay Ngang 16:9 (Vẽ & Mô phỏng)
+    </button>
+  </div>
+
+  <!-- KHUNG THIẾT BỊ SMARTPHONE THẬT -->
+  <div id="phone-wrapper" class="portrait-mode">
+    
+    <div class="punch-hole">
+      <div class="punch-lens"></div>
+    </div>
+
+    <!-- MÀN HÌNH ĐIỆN THOẠI -->
+    <div id="phone-screen">
+      
+      <!-- STATUS BAR ANDROID -->
+      <div class="status-bar">
+        <span id="live-clock">22:45</span>
+        <div class="status-icons">
+          <span>5G</span>
+          <span>📶</span>
+          <span>98% 🔋</span>
+        </div>
+      </div>
+
+      <!-- ========================================================
+           LỚP 1: MÀN HÌNH KHỞI ĐỘNG (DASHBOARD - CHỈ CÓ DỰ ÁN ĐÃ LƯU)
+           ======================================================== -->
+      <div id="view-dashboard">
+        <!-- Top App Bar -->
+        <div class="dash-header">
+          <div class="app-brand">
+            <div class="brand-icon">⚡</div>
+            <div class="brand-text">
+              <h1>Pocket Electrical Drawing</h1>
+              <p>Mô phỏng SPICE & Schematic bỏ túi</p>
+            </div>
+          </div>
+          <button class="icon-btn" title="Cài đặt">⚙️</button>
+        </div>
+
+        <!-- Tiêu đề Lưới Dự Án -->
+        <div class="section-title">
+          <span>KHÔNG GIAN DỰ ÁN (LƯỚI 4X5)</span>
+          <span class="badge-count">6 / 20 Slot</span>
+        </div>
+
+        <!-- LƯỚI GRID 4x5 CHỈ CHỨA DỰ ÁN ĐÃ LƯU & DẤU CỘNG (+) -->
+        <div class="grid-4x5">
+          
+          <!-- 1. Ô ĐẦU TIÊN: DẤU "+" TẠO DỰ ÁN MỚI -->
+          <div onclick="createNewProject()" class="project-card card-new" title="Bấm để tạo mạch mới và xoay ngang 16:9">
+            <div class="plus-badge">+</div>
+            <span>Tạo Dự Án Mới</span>
+          </div>
+
+          <!-- 2. Dự án 1: Buck Converter -->
+          <div onclick="openExistingProject('Buck Converter 12V 2A')" class="project-card">
+            <div class="card-thumb-schematic">
+              <!-- SVG Schematic thu nhỏ -->
+              <svg width="40" height="24" viewBox="0 0 50 30" stroke="#38bdf8" fill="none" stroke-width="1.5">
+                <path d="M5 15 H15 L20 8 L25 22 L30 15 H45" />
+              </svg>
+            </div>
+            <div style="width: 100%;">
+              <div class="card-title">Nguồn Buck 12V</div>
+              <div class="card-meta">LM2596-ADJ</div>
+            </div>
+          </div>
+
+          <!-- 3. Dự án 2: NE555 Timer -->
+          <div onclick="openExistingProject('NE555 Timer Generator')" class="project-card">
+            <div class="card-thumb-schematic">
+              <svg width="40" height="24" viewBox="0 0 50 30" stroke="#fbbf24" fill="none" stroke-width="1.5">
+                <rect x="12" y="6" width="26" height="18" rx="2"/>
+                <path d="M5 15 H12 M38 15 H45" />
+              </svg>
+            </div>
+            <div style="width: 100%;">
+              <div class="card-title">Dao Động 555</div>
+              <div class="card-meta">1.2 kHz Xung</div>
+            </div>
+          </div>
+
+          <!-- 4. Dự án 3: Arduino Motor PWM -->
+          <div onclick="openExistingProject('Arduino Uno Motor Driver')" class="project-card">
+            <div class="card-thumb-schematic">
+              <span style="font-size: 14px;">💻</span>
+            </div>
+            <div style="width: 100%;">
+              <div class="card-title">Arduino Uno</div>
+              <div class="card-meta">Motor PWM</div>
+            </div>
+          </div>
+
+          <!-- 5. Dự án 4: Cầu H Mosfet -->
+          <div onclick="openExistingProject('MOSFET H-Bridge Driver')" class="project-card">
+            <div class="card-thumb-schematic">
+              <span style="font-size: 14px;">⚡</span>
+            </div>
+            <div style="width: 100%;">
+              <div class="card-title">Cầu H Mosfet</div>
+              <div class="card-meta">IRFZ44N Dual</div>
+            </div>
+          </div>
+
+          <!-- 6. Dự án 5: Lọc Op-Amp -->
+          <div onclick="openExistingProject('Op-Amp Audio Filter')" class="project-card">
+            <div class="card-thumb-schematic">
+              <svg width="40" height="24" viewBox="0 0 50 30" stroke="#a78bfa" fill="none" stroke-width="1.5">
+                <path d="M12 6 L35 15 L12 24 Z M5 10 H12 M5 20 H12 M35 15 H45" />
+              </svg>
+            </div>
+            <div style="width: 100%;">
+              <div class="card-title">Lọc Op-Amp</div>
+              <div class="card-meta">TL072 Active</div>
+            </div>
+          </div>
+
+          <!-- 7. Dự án 6: Nắn Cầu Diode -->
+          <div onclick="openExistingProject('AC 220V Bridge Rectifier')" class="project-card">
+            <div class="card-thumb-schematic">
+              <span style="font-size: 14px;">💡</span>
+            </div>
+            <div style="width: 100%;">
+              <div class="card-title">Nắn Cầu Diode</div>
+              <div class="card-meta">220VAC -> DC</div>
+            </div>
+          </div>
+
+          <!-- Các slot trống từ 8 đến 20 -->
+          <div class="project-card slot-empty"><span>Slot 8</span></div>
+          <div class="project-card slot-empty"><span>Slot 9</span></div>
+          <div class="project-card slot-empty"><span>Slot 10</span></div>
+          <div class="project-card slot-empty"><span>Slot 11</span></div>
+          <div class="project-card slot-empty"><span>Slot 12</span></div>
+          <div class="project-card slot-empty"><span>Slot 13</span></div>
+          <div class="project-card slot-empty"><span>Slot 14</span></div>
+          <div class="project-card slot-empty"><span>Slot 15</span></div>
+          <div class="project-card slot-empty"><span>Slot 16</span></div>
+          <div class="project-card slot-empty"><span>Slot 17</span></div>
+          <div class="project-card slot-empty"><span>Slot 18</span></div>
+          <div class="project-card slot-empty"><span>Slot 19</span></div>
+          <div class="project-card slot-empty"><span>Slot 20</span></div>
+
+        </div>
+
+      </div>
+
+      <!-- ========================================================
+           LỚP 2: KHÔNG GIAN VẼ VÀ MÔ PHỎNG (16:9 LANDSCAPE WORKSPACE)
+           ======================================================== -->
+      <div id="view-workspace">
+        
+        <!-- THANH HEADER ĐÚNG CHUẨN:
+             - 3/4 BÊN TRÁI: SCROLL THƯ VIỆN LINH KIỆN
+             - 1/4 BÊN PHẢI: CỤM NÚT CHỨC NĂNG (GRID, RUN, SAVE, CLOSE)
+        -->
+        <header class="workspace-header">
+          
+          <!-- 3/4 BÊN TRÁI: THƯ VIỆN LINH KIỆN CUỘN NGANG -->
+          <div class="header-left-scroll-library">
+            <button onclick="openCategory('sources', event)" class="cat-chip">⚡ Nguồn</button>
+            <button onclick="openCategory('passive', event)" class="cat-chip">🎛️ Thụ Động RLC</button>
+            <button onclick="openCategory('semis', event)" class="cat-chip active">💡 Bán Dẫn</button>
+            <button onclick="openCategory('electromech', event)" class="cat-chip">🔌 Động Cơ & BA</button>
+            <button onclick="openCategory('ics', event)" class="cat-chip">📟 IC Chức Năng</button>
+            <button onclick="openCategory('mcu', event)" class="cat-chip">💻 Vi Điều Khiển</button>
+            <!-- Tab AI & Lab -->
+            <button onclick="toggleAILabModal()" class="cat-chip btn-ai-lab">🧠 AI & Lab</button>
+          </div>
+
+          <!-- 1/4 BÊN PHẢI: CỤM NÚT CHỨC NĂNG HỆ THỐNG -->
+          <div class="header-right-action-buttons">
+            <button onclick="toggleGridDensity()" id="btn-grid" class="btn-grid-toggle" title="Đổi mật độ lưới">
+              <span>▦</span><span id="lbl-grid">Vừa</span>
+            </button>
+            <!-- NÚT RUN SIMULATOR -->
+            <button onclick="toggleSimulator()" id="btn-run" class="btn-run-sim" title="Chạy mô phỏng SPICE">
+              <span id="run-icon">▶</span>
+              <span id="run-text">RUN SIM</span>
+            </button>
+            <button onclick="saveProject()" class="action-btn" title="Lưu dự án">💾</button>
+            <button onclick="closeToDashboard()" class="action-btn btn-close" title="Đóng dự án về Dashboard">✕</button>
+          </div>
+
+        </header>
+
+        <!-- KHAY POPUP LINH KIỆN MỞ BÊN TRÁI -->
+        <div id="catalog-drawer">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+            <span id="drawer-title" style="font-size: 9px; font-weight: 700; color: #38bdf8; text-transform: uppercase;">
+              Danh Mục: Bán Dẫn (Transistor / Diode)
+            </span>
+            <button onclick="closeCategory()" style="background: none; border: none; color: #94a3b8; font-size: 10px; cursor: pointer;">✕ Đóng</button>
+          </div>
+          <div id="drawer-items" class="catalog-grid"></div>
+        </div>
+
+        <!-- BẢN VẼ CHÍNH CANVAS SCHEMATIC (NÉT CHUẨN KỸ THUẬT ORCAD) -->
+        <div id="schematic-canvas" class="canvas-container grid-medium">
+          
+          <div id="badge-mode" class="mode-indicator">
+            <div class="mode-dot"></div>
+            <span id="mode-text">Chế độ Vẽ (Drawing)</span>
+          </div>
+
+          <!-- MẠCH ĐIỆN VẼ CHUẨN VECTOR SCHEMATIC -->
+          <div class="circuit-workspace">
+            
+            <!-- Đường dây nguồn chính +12V -->
+            <div class="schematic-wire" style="top: 30px; left: 40px; width: 510px; height: 1.5px;"></div>
+            <div class="schematic-wire" style="top: 30px; left: 40px; width: 1.5px; height: 40px;"></div>
+            <div style="position: absolute; top: 18px; left: 20px; font-size: 8.5px; font-family: monospace; color: #38bdf8; font-weight: bold;">+12V VCC</div>
+
+            <!-- LINH KIỆN 1: BJT Transistor Q1 (Ký hiệu chuẩn OrCAD NPN) -->
+            <div id="comp-bjt" onclick="clickComponent('bjt', event)" class="cad-comp" style="top: 70px; left: 110px;">
+              <div class="telemetry-dot"></div>
+              <span class="comp-ref">Q1</span>
+              <span class="comp-val">2N3904</span>
+              <!-- Ký hiệu Schematic NPN BJT thanh thoát -->
+              <svg width="36" height="36" viewBox="0 0 32 32" stroke="#38bdf8" fill="none" stroke-width="1.5">
+                <circle cx="16" cy="16" r="14" stroke="#334155" stroke-width="1" stroke-dasharray="2 2"/>
+                <!-- Base -->
+                <path d="M6 16 H14 M14 8 V24" />
+                <!-- Collector -->
+                <path d="M14 12 L24 6" />
+                <!-- Emitter có mũi tên NPN -->
+                <path d="M14 20 L24 26 M24 26 L20 22 M24 26 L18 25" />
+              </svg>
+
+              <!-- TELEMETRY FLOATING CHIP CHO TRANSISTOR -->
+              <div id="hud-bjt" class="telemetry-chip">
+                <div class="chip-header">
+                  <span>📊 Q1 TELEMETRY</span>
+                  <span style="color: #10b981;">ACTIVE</span>
+                </div>
+                <div class="chip-grid">
+                  <div>Vbe: <span class="chip-val">0.71 V</span></div>
+                  <div>Vce: <span class="chip-val">0.19 V</span></div>
+                  <div>Ib: <span class="chip-val">2.3 mA</span></div>
+                  <div>Ic: <span class="chip-val">142 mA</span></div>
+                </div>
+                <div style="font-size: 6.5px; color: #38bdf8; margin-top: 2px;">Trạng thái: Bão hòa (SAT)</div>
+              </div>
+            </div>
+
+            <!-- Dây nối từ Q1 Collector sang R1 -->
+            <div class="schematic-wire" style="top: 76px; left: 134px; width: 66px; height: 1.5px;"></div>
+            <div class="junction-dot" style="top: 76px; left: 134px;"></div>
+
+            <!-- LINH KIỆN 2: Điện trở R1 (1kΩ) -->
+            <div id="comp-res" onclick="clickComponent('res', event)" class="cad-comp" style="top: 60px; left: 200px;">
+              <div class="telemetry-dot"></div>
+              <span class="comp-ref">R1</span>
+              <span class="comp-val">1kΩ</span>
+              <!-- Ký hiệu Resistor chuẩn zigzag -->
+              <svg width="42" height="20" viewBox="0 0 40 20" stroke="#cbd5e1" fill="none" stroke-width="1.5">
+                <path d="M0 10 H8 L12 3 L18 17 L24 3 L28 17 L32 10 H40" />
+              </svg>
+              <!-- Telemetry Resistor -->
+              <div id="hud-res" class="telemetry-chip">
+                <div class="chip-header">
+                  <span>⚡ R1 RESISTOR</span>
+                  <span style="color: #10b981;">OK</span>
+                </div>
+                <div class="chip-grid">
+                  <div>VR: <span class="chip-val">9.86 V</span></div>
+                  <div>IR: <span class="chip-val">9.86 mA</span></div>
+                  <div>PR: <span class="chip-val">97.2 mW</span></div>
+                  <div>Tmax: <span class="chip-val">34°C</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dây nối sang LED -->
+            <div class="schematic-wire" style="top: 76px; left: 242px; width: 58px; height: 1.5px;"></div>
+
+            <!-- LINH KIỆN 3: ĐÈN LED (Ký hiệu Diode có mũi tên ánh sáng) -->
+            <div id="comp-led" onclick="clickComponent('led', event)" class="cad-comp" style="top: 60px; left: 300px;">
+              <div class="telemetry-dot"></div>
+              <span class="comp-ref">LED1</span>
+              <span class="comp-val">Green 5mm</span>
+              <!-- Ký hiệu Diode LED chuẩn OrCAD -->
+              <svg id="svg-led" width="34" height="32" viewBox="0 0 32 30" stroke="#10b981" fill="none" stroke-width="1.5">
+                <path d="M0 15 H10 M10 8 L22 15 L10 22 Z M22 8 V22 M22 15 H32" />
+                <!-- 2 Mũi tên phát sáng 45 độ -->
+                <path d="M18 6 L24 2 M24 2 L21 2 M24 2 L24 5" stroke-width="1.2" />
+                <path d="M22 10 L28 6 M28 6 L25 6 M28 6 L28 9" stroke-width="1.2" />
+              </svg>
+              <!-- Telemetry LED -->
+              <div id="hud-led" class="telemetry-chip">
+                <div class="chip-header">
+                  <span>💡 LED TELEMETRY</span>
+                  <span style="color: #10b981;">ON</span>
+                </div>
+                <div class="chip-grid">
+                  <div>VF: <span class="chip-val">2.14 V</span></div>
+                  <div>IF: <span class="chip-val">18.6 mA</span></div>
+                  <div>Pd: <span class="chip-val">39.8 mW</span></div>
+                  <div>Bước sóng: <span class="chip-val" style="color:#10b981;">525 nm</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dây nối sang Motor M1 -->
+            <div class="schematic-wire" style="top: 76px; left: 334px; width: 86px; height: 1.5px;"></div>
+
+            <!-- LINH KIỆN 4: ĐỘNG CƠ DC MOTOR (Ký hiệu chuẩn vòng tròn chữ M) -->
+            <div id="comp-motor" onclick="clickComponent('motor', event)" class="cad-comp" style="top: 55px; left: 420px;">
+              <div class="telemetry-dot"></div>
+              <span class="comp-ref">M1</span>
+              <span id="motor-rpm-text" class="comp-val">0 RPM</span>
+              <!-- Ký hiệu Motor chuẩn OrCAD -->
+              <svg id="svg-motor" width="36" height="36" viewBox="0 0 32 32" stroke="#38bdf8" fill="none" stroke-width="1.5">
+                <circle cx="16" cy="16" r="12" />
+                <g class="motor-rotor">
+                  <text x="16" y="20" font-size="12" font-family="monospace" font-weight="bold" fill="#38bdf8" stroke="none" text-anchor="middle">M</text>
+                </g>
+                <path d="M4 16 H0 M28 16 H32" />
+              </svg>
+              <!-- Telemetry Motor -->
+              <div id="hud-motor" class="telemetry-chip">
+                <div class="chip-header">
+                  <span>⚙️ MOTOR TELEMETRY</span>
+                  <span style="color: #38bdf8;">CW</span>
+                </div>
+                <div class="chip-grid">
+                  <div>Vdc: <span class="chip-val">11.8 V</span></div>
+                  <div>Idc: <span class="chip-val">145 mA</span></div>
+                  <div>RPM: <span class="chip-val" style="color: #38bdf8;">2,450</span></div>
+                  <div>Torque: <span class="chip-val">0.08 Nm</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dây nối đất GND phía dưới -->
+            <div class="schematic-wire" style="top: 175px; left: 110px; width: 400px; height: 1.5px; background: #64748b;"></div>
+            <!-- Dây từ Q1 emitter xuống GND -->
+            <div class="schematic-wire" style="top: 96px; left: 134px; width: 1.5px; height: 79px; background: #64748b;"></div>
+            <div class="junction-dot" style="top: 175px; left: 134px; background: #64748b;"></div>
+
+            <!-- Ký hiệu GND chuẩn 3 vạch -->
+            <div style="position: absolute; top: 175px; left: 300px; display: flex; flex-direction: column; align-items: center;">
+              <div style="width: 1.5px; height: 10px; background: #64748b;"></div>
+              <div style="width: 16px; height: 1.5px; background: #64748b;"></div>
+              <div style="width: 10px; height: 1.5px; background: #64748b; margin-top: 2px;"></div>
+              <div style="width: 4px; height: 1.5px; background: #64748b; margin-top: 2px;"></div>
+              <span style="font-size: 7.5px; font-family: monospace; color: #64748b; margin-top: 2px;">GND</span>
+            </div>
+
+          </div>
+
+          <!-- RADIAL QUICK MENU: Xoay, lật, đổi trị số khi ở chế độ DRAWING -->
+          <div id="radial-quick-menu">
+            <button onclick="rotateComp()" class="radial-btn">🔄 Xoay</button>
+            <button onclick="flipComp()" class="radial-btn">↔️ Lật</button>
+            <button onclick="editCompVal()" class="radial-btn" style="color: #38bdf8;">⚙️ Trị số</button>
+            <button onclick="cloneComp()" class="radial-btn">📋 Copy</button>
+            <button onclick="deleteComp()" class="radial-btn" style="color: #ef4444;">🗑️ Xóa</button>
+          </div>
+
+        </div>
+
+        <!-- MODAL AI & LAB TÍNH TOÁN (2 CỘT TÍCH HỢP) -->
+        <div id="modal-ai-lab">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+            <div style="font-size: 10px; font-weight: 800; color: #a78bfa; display: flex; align-items: center; gap: 5px;">
+              <span>🧠</span> PHÒNG LAB TÍNH TOÁN KỸ THUẬT & TRỢ LÝ AI COPILOT
+            </div>
+            <button onclick="toggleAILabModal()" style="background: #1e293b; border: 1px solid #334155; color: #cbd5e1; border-radius: 4px; padding: 2px 6px; font-size: 9px; cursor: pointer;">
+              ✕ Đóng
+            </button>
+          </div>
+
+          <div class="modal-split">
+            <!-- Cột 1: Lab tính toán -->
+            <div class="lab-col">
+              <div>
+                <div style="font-size: 9px; font-weight: 700; color: #38bdf8; margin-bottom: 4px;">
+                  ⚡ Bộ Tính Toán Mạch Nguồn Tự Động
+                </div>
+                <div style="margin-bottom: 6px;">
+                  <label style="font-size: 8px; color: #94a3b8; display: block; margin-bottom: 2px;">Loại mạch:</label>
+                  <select style="width: 100%; background: #070b14; border: 1px solid #334155; color: white; font-size: 8.5px; border-radius: 4px; padding: 3px;">
+                    <option>Hạ Áp Buck 220VAC -> 12VDC 2A (PWM)</option>
+                    <option>Dao Động NE555 Điều Khiển Xung Động Cơ</option>
+                  </select>
+                </div>
+                <div style="background: #070b14; border: 1px solid #1e293b; border-radius: 4px; padding: 5px; font-size: 7.5px; font-family: monospace; color: #cbd5e1; line-height: 1.4;">
+                  <div>• Biến áp khuyến nghị: <b style="color:white;">15V AC / 35VA</b></div>
+                  <div>• Tụ lọc nguồn: <b style="color:#38bdf8;">4700µF / 35V</b></div>
+                  <div>• Cuộn cảm cuộn PWM: <b style="color:#10b981;">33µH (3A)</b></div>
+                </div>
+              </div>
+              <button onclick="exportLabToDrawing()" style="width: 100%; padding: 5px; background: #0284c7; border: none; border-radius: 4px; color: white; font-size: 8.5px; font-weight: 700; cursor: pointer; margin-top: 4px;">
+                🚀 Xuất Sang Canvas (Auto-Route)
+              </button>
+            </div>
+
+            <!-- Cột 2: AI Copilot -->
+            <div class="ai-col">
+              <div style="font-size: 9px; font-weight: 700; color: #a78bfa; margin-bottom: 4px;">
+                🤖 Trợ Lý AI Chẩn Đoán Netlist
+              </div>
+              <div id="ai-messages" style="flex: 1; background: #070b14; border: 1px solid #1e293b; border-radius: 4px; padding: 5px; overflow-y: auto; font-size: 7.5px; color: #cbd5e1;">
+                <div style="background: rgba(139, 92, 246, 0.12); border: 1px solid rgba(139, 92, 246, 0.25); border-radius: 4px; padding: 4px; margin-bottom: 4px;">
+                  <b style="color: #a78bfa;">AI:</b> Quét Netlist: Q1 (2N3904) dẫn dòng 142mA cấp cho LED và Motor. Công suất tiêu tán P = 27mW an toàn (< 625mW).
+                </div>
+              </div>
+              <div style="display: flex; gap: 3px; margin-top: 4px;">
+                <input id="ai-input" type="text" placeholder="Hỏi AI chẩn đoán..." style="flex: 1; background: #070b14; border: 1px solid #334155; border-radius: 4px; padding: 3px 5px; font-size: 8px; color: white;">
+                <button onclick="sendAIChat()" style="background: #7c3aed; border: none; border-radius: 4px; padding: 0 8px; color: white; font-size: 8.5px; font-weight: bold; cursor: pointer;">Gửi</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FOOTER STATUS WORKSPACE -->
+        <footer class="workspace-footer">
+          <div>Tọa độ: <span style="color: #38bdf8; font-family: monospace;">X:110 Y:70</span> | Grid: <span style="color: #10b981;">100%</span></div>
+          <div>Mô phỏng SPICE: <span id="sim-footer-status" style="color: #64748b;">Idle (Sẵn sàng)</span></div>
+        </footer>
+
+      </div>
+
+      <!-- HOME BAR ĐÁY ĐIỆN THOẠI -->
+      <div class="home-bar"></div>
+
+    </div>
+  </div>
+
+  <script>
+    let isSimulatorRunning = false;
+    let currentSelectedComp = null;
+    let gridDensities = ['dense', 'medium', 'sparse', 'none'];
+    let gridLabels = ['Dày', 'Vừa', 'Thưa', 'Tắt'];
+    let currentGridIdx = 1;
+
+    function updateClock() {
+      const now = new Date();
+      const h = String(now.getHours()).padStart(2, '0');
+      const m = String(now.getMinutes()).padStart(2, '0');
+      document.getElementById('live-clock').innerText = `${h}:${m}`;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    function setDeviceOrientation(mode) {
+      const wrapper = document.getElementById('phone-wrapper');
+      const btnPortrait = document.getElementById('btn-ctrl-portrait');
+      const btnLandscape = document.getElementById('btn-ctrl-landscape');
+
+      if (mode === 'portrait') {
+        wrapper.className = 'portrait-mode';
+        btnPortrait.classList.add('active');
+        btnLandscape.classList.remove('active');
+        document.getElementById('view-dashboard').style.display = 'flex';
+        document.getElementById('view-workspace').style.display = 'none';
+      } else {
+        wrapper.className = 'landscape-mode';
+        btnLandscape.classList.add('active');
+        btnPortrait.classList.remove('active');
+        document.getElementById('view-dashboard').style.display = 'none';
+        document.getElementById('view-workspace').style.display = 'flex';
+      }
+    }
+
+    function openExistingProject(projectName) {
+      setDeviceOrientation('landscape');
+    }
+
+    function createNewProject() {
+      setDeviceOrientation('landscape');
+    }
+
+    function closeToDashboard() {
+      if (isSimulatorRunning) {
+        toggleSimulator();
+      }
+      setDeviceOrientation('portrait');
+    }
+
+    function saveProject() {
+      alert("💾 Đã lưu dự án Schematic và thông số mô phỏng thành công!");
+    }
+
+    function toggleGridDensity() {
+      currentGridIdx = (currentGridIdx + 1) % gridDensities.length;
+      const canvas = document.getElementById('schematic-canvas');
+      canvas.className = `canvas-container grid-${gridDensities[currentGridIdx]}`;
+      document.getElementById('lbl-grid').innerText = gridLabels[currentGridIdx];
+    }
+
+    // BẬT / TẮT MÔ PHỎNG SPICE
+    function toggleSimulator() {
+      isSimulatorRunning = !isSimulatorRunning;
+      const btnRun = document.getElementById('btn-run');
+      const runIcon = document.getElementById('run-icon');
+      const runText = document.getElementById('run-text');
+      const modeBadge = document.getElementById('badge-mode');
+      const modeText = document.getElementById('mode-text');
+      const footerStatus = document.getElementById('sim-footer-status');
+
+      const svgLed = document.getElementById('svg-led');
+      const compMotor = document.getElementById('comp-motor');
+      const motorRpm = document.getElementById('motor-rpm-text');
+
+      document.getElementById('radial-quick-menu').style.display = 'none';
+
+      if (isSimulatorRunning) {
+        btnRun.classList.add('running');
+        runIcon.innerText = '⏹';
+        runText.innerText = 'STOP SIM';
+        modeBadge.classList.add('sim-running');
+        modeText.innerText = 'Mô phỏng SPICE (Live Telemetry)';
+        footerStatus.innerText = 'Đang chạy (1.25 kHz Realtime)';
+        footerStatus.style.color = '#10b981';
+
+        // 1. LED phát sáng thực tế
+        svgLed.classList.add('led-symbol-glow');
+        svgLed.setAttribute('stroke', '#34d399');
+        svgLed.setAttribute('fill', '#059669');
+
+        // 2. Motor quay cánh quạt
+        compMotor.classList.add('motor-spinning');
+        motorRpm.innerText = '2,450 RPM';
+        motorRpm.style.color = '#38bdf8';
+
+        // Mở sẵn telemetry chip của Transistor
+        document.getElementById('hud-bjt').style.display = 'block';
+      } else {
+        btnRun.classList.remove('running');
+        runIcon.innerText = '▶';
+        runText.innerText = 'RUN SIM';
+        modeBadge.classList.remove('sim-running');
+        modeText.innerText = 'Chế độ Vẽ (Drawing)';
+        footerStatus.innerText = 'Idle (Sẵn sàng)';
+        footerStatus.style.color = '#64748b';
+
+        svgLed.classList.remove('led-symbol-glow');
+        svgLed.setAttribute('stroke', '#10b981');
+        svgLed.setAttribute('fill', 'none');
+
+        compMotor.classList.remove('motor-spinning');
+        motorRpm.innerText = '0 RPM';
+        motorRpm.style.color = '#94a3b8';
+
+        document.querySelectorAll('.telemetry-chip').forEach(el => el.style.display = 'none');
+      }
+    }
+
+    function clickComponent(type, event) {
+      event.stopPropagation();
+      currentSelectedComp = type;
+
+      document.querySelectorAll('.cad-comp').forEach(c => c.classList.remove('selected'));
+      const compElem = document.getElementById(`comp-${type}`);
+      compElem.classList.add('selected');
+
+      if (isSimulatorRunning) {
+        const hud = document.getElementById(`hud-${type}`);
+        const isShown = hud.style.display === 'block';
+        document.querySelectorAll('.telemetry-chip').forEach(el => el.style.display = 'none');
+        hud.style.display = isShown ? 'none' : 'block';
+      } else {
+        const radial = document.getElementById('radial-quick-menu');
+        const rect = compElem.getBoundingClientRect();
+        const canvasRect = document.getElementById('schematic-canvas').getBoundingClientRect();
+
+        radial.style.display = 'flex';
+        radial.style.top = `${rect.top - canvasRect.top - 32}px`;
+        radial.style.left = `${rect.left - canvasRect.left}px`;
+      }
+    }
+
+    function rotateComp() { alert("Đã xoay linh kiện 90°!"); }
+    function flipComp() { alert("Đã lật đối xứng linh kiện!"); }
+    function editCompVal() { prompt("Nhập trị số mới cho linh kiện:", "10kΩ"); }
+    function cloneComp() { alert("Đã sao chép linh kiện!"); }
+    function deleteComp() {
+      alert("Đã xóa linh kiện khỏi bản vẽ!");
+      document.getElementById('radial-quick-menu').style.display = 'none';
+    }
+
+    // DANH MỤC THƯ VIỆN LINH KIỆN
+    const catalogData = {
+      sources: [
+        { id: "VDC 12V", name: "Nguồn 1 Chiều", icon: "🔋" },
+        { id: "VAC 220V", name: "Nguồn Xoay Chiều", icon: "⚡" },
+        { id: "GND", name: "Nối Đất (Ground)", icon: "⏚" },
+        { id: "VCC +5V", name: "Nguồn Logic 5V", icon: "🔌" }
+      ],
+      passive: [
+        { id: "RES 1k", name: "Điện Trở 1/4W", icon: "∿" },
+        { id: "CAP 100uF", name: "Tụ Hóa Điện Giải", icon: "⫴" },
+        { id: "IND 33uH", name: "Cuộn Cảm Xung", icon: "⌇" },
+        { id: "POT 10k", name: "Biến Trở Vi Chỉnh", icon: "🎛️" }
+      ],
+      semis: [
+        { id: "2N3904", name: "Transistor NPN", icon: "⧿" },
+        { id: "2N3906", name: "Transistor PNP", icon: "⧿" },
+        { id: "IRFZ44N", name: "Power MOSFET N", icon: "⚡" },
+        { id: "1N4007", name: "Diode Chỉnh Lưu", icon: "▷|" },
+        { id: "LED 5mm", name: "Đèn LED Phát Quang", icon: "💡" },
+        { id: "BZX55 5V1", name: "Diode Zener 5.1V", icon: "▷|" }
+      ],
+      electromech: [
+        { id: "DC Motor", name: "Động Cơ 12V DC", icon: "⚙️" },
+        { id: "Relay 5V", name: "Rơ-le Tiếp Điểm", icon: "🧲" },
+        { id: "Trafo 15V", name: "Biến Áp 220/15V", icon: "🌀" }
+      ],
+      ics: [
+        { id: "NE555P", name: "IC Định Thời Xung", icon: "📟" },
+        { id: "LM358", name: "Dual Op-Amp", icon: "⊳" },
+        { id: "LM7805", name: "Ổn Áp Tuyến Tính", icon: "🔋" }
+      ],
+      mcu: [
+        { id: "ATmega328P", name: "Arduino Uno Core", icon: "💻" },
+        { id: "STM32F103", name: "ARM Cortex-M3", icon: "💻" },
+        { id: "ESP32-WROOM", name: "WiFi & Bluetooth", icon: "📡" }
+      ]
+    };
+
+    function openCategory(catKey, ev) {
+      const drawer = document.getElementById('catalog-drawer');
+      const itemsContainer = document.getElementById('drawer-items');
+      const title = document.getElementById('drawer-title');
+
+      document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
+      if (ev && ev.currentTarget) {
+        ev.currentTarget.classList.add('active');
+      }
+
+      const items = catalogData[catKey] || [];
+      title.innerText = `Danh mục: ${catKey.toUpperCase()}`;
+
+      itemsContainer.innerHTML = items.map(item => `
+        <div onclick="addCompFromDrawer('${item.id}')" class="comp-pick-card">
+          <div class="comp-symbol-thumb" style="font-size: 14px; color: #38bdf8;">${item.icon}</div>
+          <div class="comp-id-text">${item.id}</div>
+          <div class="comp-sub-text">${item.name}</div>
+        </div>
+      `).join('');
+
+      drawer.style.display = 'block';
+    }
+
+    function closeCategory() {
+      document.getElementById('catalog-drawer').style.display = 'none';
+      document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
+    }
+
+    function addCompFromDrawer(id) {
+      alert(`Đã thêm linh kiện [${id}] vào bản vẽ!`);
+      closeCategory();
+    }
+
+    function toggleAILabModal() {
+      const modal = document.getElementById('modal-ai-lab');
+      modal.style.display = modal.style.display === 'flex' ? 'none' : 'flex';
+    }
+
+    function exportLabToDrawing() {
+      alert("🚀 Đã xuất mạch Buck 220V -> 12V 2A sang Canvas Drawing!");
+      toggleAILabModal();
+    }
+
+    function sendAIChat() {
+      const input = document.getElementById('ai-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const msgBox = document.getElementById('ai-messages');
+      msgBox.innerHTML += `
+        <div style="background: rgba(2, 132, 199, 0.2); border: 1px solid rgba(2, 132, 199, 0.4); border-radius: 4px; padding: 4px; margin-bottom: 4px; text-align: right;">
+          <b style="color: #38bdf8;">Bạn:</b> ${text}
+        </div>
+        <div style="background: rgba(139, 92, 246, 0.15); border: 1px solid rgba(139, 92, 246, 0.3); border-radius: 4px; padding: 4px; margin-bottom: 4px;">
+          <b style="color: #a78bfa;">AI:</b> Khuyến nghị thêm Diode 1N4007 dập xung ngược bảo vệ Transistor khi ngắt tải động cơ cảm kháng.
+        </div>
+      `;
+      input.value = '';
+      msgBox.scrollTop = msgBox.scrollHeight;
+    }
+  </script>
+</body>
+</html>

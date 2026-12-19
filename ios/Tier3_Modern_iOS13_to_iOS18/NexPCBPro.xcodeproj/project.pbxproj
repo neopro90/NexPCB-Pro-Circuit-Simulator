@@ -1,0 +1,273 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		51D7266219A3DF0E01D8CC4C /* AppDelegateAndSceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3490FADD238791866F353BED /* AppDelegateAndSceneDelegate.swift */; };
+		27CA4B778672DEB3923CC347 /* NexModernPencilEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03966E44884D236AE4F2889F /* NexModernPencilEngine.swift */; };
+		3D93F732C43115D9184F3D87 /* NexModernWorkspaceViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A87239ED7C6F674EE11D1D67 /* NexModernWorkspaceViewController.swift */; };
+		E70CEE3F3F8E8862D2D39B38 /* nex_spice_c_api.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 6499F27DC72A7D36FCB67AFE /* nex_spice_c_api.cpp */; };
+		E137F2D0E67FC74A6FC80403 /* SpiceEngine.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 3080E8D42F2B138F49EE2FCB /* SpiceEngine.cpp */; };
+		593FE2C97DDC9F79ED2AF0D1 /* AvrVm.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 50F7C014EAA43FECF35CF9EE /* AvrVm.cpp */; };
+		292BF492BB29C61B24FF60EC /* NgSpiceBridge.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 387EE7D531E41897CCAD3164 /* NgSpiceBridge.cpp */; };
+		574024BEC561192CCE6C2FE3 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4AFC0C9159A820C5BEEE3480 /* Assets.xcassets */; };
+		E502305686B59A125DA55C93 /* nexpcb_tier3_ios13.html in Resources */ = {isa = PBXBuildFile; fileRef = F751D12C9A8E2701E3ABF731 /* nexpcb_tier3_ios13.html */; };
+		B8B543E88A3204D85E1AEF52 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 55B7EE713990BEA59F0F246C /* Foundation.framework */; };
+		129902E190F631E154A2D6D3 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3962146DE534EDD8EE3C1881 /* UIKit.framework */; };
+		FF76F9008C98C7379DB6DDAA /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0AFE1E502B52CF37E59B67AD /* WebKit.framework */; };
+		90AD6A37274D0A6B859D5CFF /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AEB80DD4CE8721B98D32F7BA /* CoreGraphics.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		3490FADD238791866F353BED /* AppDelegateAndSceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppDelegateAndSceneDelegate.swift"; path = "Sources/App/AppDelegateAndSceneDelegate.swift"; sourceTree = "<group>"; };
+		03966E44884D236AE4F2889F /* NexModernPencilEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NexModernPencilEngine.swift"; path = "Sources/Pencil/NexModernPencilEngine.swift"; sourceTree = "<group>"; };
+		A87239ED7C6F674EE11D1D67 /* NexModernWorkspaceViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NexModernWorkspaceViewController.swift"; path = "Sources/UI/NexModernWorkspaceViewController.swift"; sourceTree = "<group>"; };
+		6499F27DC72A7D36FCB67AFE /* nex_spice_c_api.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "nex_spice_c_api.cpp"; path = "../SharedCore/src/nex_spice_c_api.cpp"; sourceTree = "<group>"; };
+		3080E8D42F2B138F49EE2FCB /* SpiceEngine.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "SpiceEngine.cpp"; path = "../../android_app/app/src/main/cpp/SpiceEngine.cpp"; sourceTree = "<group>"; };
+		50F7C014EAA43FECF35CF9EE /* AvrVm.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "AvrVm.cpp"; path = "../../android_app/app/src/main/cpp/AvrVm.cpp"; sourceTree = "<group>"; };
+		387EE7D531E41897CCAD3164 /* NgSpiceBridge.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "NgSpiceBridge.cpp"; path = "../../android_app/app/src/main/cpp/NgSpiceBridge.cpp"; sourceTree = "<group>"; };
+		4AFC0C9159A820C5BEEE3480 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = "Assets.xcassets"; path = "Resources/Assets.xcassets"; sourceTree = "<group>"; };
+		F751D12C9A8E2701E3ABF731 /* nexpcb_tier3_ios13.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = "nexpcb_tier3_ios13.html"; path = "../build/Tier3_iOS13_to_iOS18/nexpcb_tier3_ios13.html"; sourceTree = "<group>"; };
+		55B7EE713990BEA59F0F246C /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = "Foundation.framework"; path = "System/Library/Frameworks/Foundation.framework"; sourceTree = SDKROOT; };
+		3962146DE534EDD8EE3C1881 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = "UIKit.framework"; path = "System/Library/Frameworks/UIKit.framework"; sourceTree = SDKROOT; };
+		0AFE1E502B52CF37E59B67AD /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = "WebKit.framework"; path = "System/Library/Frameworks/WebKit.framework"; sourceTree = SDKROOT; };
+		AEB80DD4CE8721B98D32F7BA /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = "CoreGraphics.framework"; path = "System/Library/Frameworks/CoreGraphics.framework"; sourceTree = SDKROOT; };
+		FF3D01A1A4A9455C1E3BC11F /* NexPCBPro.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "NexPCBPro.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		5BD393F1D4FF73FC44782A80 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B8B543E88A3204D85E1AEF52 /* Foundation.framework in Frameworks */,
+				129902E190F631E154A2D6D3 /* UIKit.framework in Frameworks */,
+				FF76F9008C98C7379DB6DDAA /* WebKit.framework in Frameworks */,
+				90AD6A37274D0A6B859D5CFF /* CoreGraphics.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		BDABAACEDC9F4EA7FDD2E106 = {
+			isa = PBXGroup;
+			children = (
+				781B5AEE1E020D304ADA7A30 /* Sources */,
+				96AD128E034F26248E075E71 /* Resources */,
+				B47D1AD6EA1157BC5D844F46 /* Frameworks */,
+				B87456E63152C4C1CB7D7711 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		781B5AEE1E020D304ADA7A30 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				3490FADD238791866F353BED /* AppDelegateAndSceneDelegate.swift */,
+				03966E44884D236AE4F2889F /* NexModernPencilEngine.swift */,
+				A87239ED7C6F674EE11D1D67 /* NexModernWorkspaceViewController.swift */,
+				6499F27DC72A7D36FCB67AFE /* nex_spice_c_api.cpp */,
+				3080E8D42F2B138F49EE2FCB /* SpiceEngine.cpp */,
+				50F7C014EAA43FECF35CF9EE /* AvrVm.cpp */,
+				387EE7D531E41897CCAD3164 /* NgSpiceBridge.cpp */,
+			);
+			name = Sources;
+			sourceTree = "<group>";
+		};
+		96AD128E034F26248E075E71 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				4AFC0C9159A820C5BEEE3480 /* Assets.xcassets */,
+				F751D12C9A8E2701E3ABF731 /* nexpcb_tier3_ios13.html */,
+			);
+			name = Resources;
+			sourceTree = "<group>";
+		};
+		B47D1AD6EA1157BC5D844F46 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				55B7EE713990BEA59F0F246C /* Foundation.framework */,
+				3962146DE534EDD8EE3C1881 /* UIKit.framework */,
+				0AFE1E502B52CF37E59B67AD /* WebKit.framework */,
+				AEB80DD4CE8721B98D32F7BA /* CoreGraphics.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		B87456E63152C4C1CB7D7711 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				FF3D01A1A4A9455C1E3BC11F /* NexPCBPro.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		84EE597336C1B3396B5975D9 /* NexPCBPro */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 66A6D5B2A7BE13C515D5B251 /* Build configuration list for PBXNativeTarget "NexPCBPro" */;
+			buildPhases = (
+				B5689EAC09CDEE340D81F588 /* Sources */,
+				5BD393F1D4FF73FC44782A80 /* Frameworks */,
+				9E844ACA733BCEED96BC337D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "NexPCBPro";
+			productName = "NexPCBPro";
+			productReference = FF3D01A1A4A9455C1E3BC11F /* NexPCBPro.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		5FFEC572C2B06B699B63C5EF /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 1500;
+			};
+			buildConfigurationList = D2936D9A6BA908E9FC4C50BB /* Build configuration list for PBXProject "NexPCBPro" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				vi,
+			);
+			mainGroup = BDABAACEDC9F4EA7FDD2E106;
+			productRefGroup = B87456E63152C4C1CB7D7711 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				84EE597336C1B3396B5975D9 /* NexPCBPro */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		9E844ACA733BCEED96BC337D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				574024BEC561192CCE6C2FE3 /* Assets.xcassets in Resources */,
+				E502305686B59A125DA55C93 /* nexpcb_tier3_ios13.html in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		B5689EAC09CDEE340D81F588 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				51D7266219A3DF0E01D8CC4C /* AppDelegateAndSceneDelegate.swift in Sources */,
+				27CA4B778672DEB3923CC347 /* NexModernPencilEngine.swift in Sources */,
+				3D93F732C43115D9184F3D87 /* NexModernWorkspaceViewController.swift in Sources */,
+				E70CEE3F3F8E8862D2D39B38 /* nex_spice_c_api.cpp in Sources */,
+				E137F2D0E67FC74A6FC80403 /* SpiceEngine.cpp in Sources */,
+				593FE2C97DDC9F79ED2AF0D1 /* AvrVm.cpp in Sources */,
+				292BF492BB29C61B24FF60EC /* NgSpiceBridge.cpp in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		9DD74652104B01E01BFD415F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
+				CLANG_ENABLE_OBJC_ARC = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B3161093EAAA5980036CBD21 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
+				CLANG_ENABLE_OBJC_ARC = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		02487DFEBBFFCF73E4460DEB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
+				CLANG_ENABLE_OBJC_ARC = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"../SharedCore/include",
+					"../../android_app/app/src/main/cpp",
+				);
+				INFOPLIST_FILE = "Resources/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.nexpcb.pro.ios";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				SWIFT_VERSION = 5.0;
+				SWIFT_OBJC_BRIDGING_HEADER = "Sources/Bridge/NexPCBPro-Bridging-Header.h";
+			};
+			name = Debug;
+		};
+		55EB8A752627E654798EDDF6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
+				CLANG_ENABLE_OBJC_ARC = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"../SharedCore/include",
+					"../../android_app/app/src/main/cpp",
+				);
+				INFOPLIST_FILE = "Resources/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.nexpcb.pro.ios";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				SWIFT_VERSION = 5.0;
+				SWIFT_OBJC_BRIDGING_HEADER = "Sources/Bridge/NexPCBPro-Bridging-Header.h";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		D2936D9A6BA908E9FC4C50BB /* Build configuration list for PBXProject "NexPCBPro" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9DD74652104B01E01BFD415F /* Debug */,
+				B3161093EAAA5980036CBD21 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		66A6D5B2A7BE13C515D5B251 /* Build configuration list for PBXNativeTarget "NexPCBPro" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				02487DFEBBFFCF73E4460DEB /* Debug */,
+				55EB8A752627E654798EDDF6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 5FFEC572C2B06B699B63C5EF /* Project object */;
+}

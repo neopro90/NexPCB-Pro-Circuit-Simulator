@@ -1,0 +1,60 @@
+﻿=== UI HIERARCHY DUMP (59 elements) -> D:\Android Studio\00_Pocket_APK_Runner\dumps\latest_ui.json ===
+  #00             center=(1200,  540) bounds=[0, 0, 2400, 1080] | android:id/content
+  #01 [CLICKABLE] center=( 102,   76) bounds=[16, 13, 188, 139] | View
+  #02             center=( 102,   76) bounds=[34, 45, 170, 108] | ☷ Tất cả LK
+  #03 [CLICKABLE] center=( 273,   76) bounds=[199, 13, 348, 139] | View
+  #04             center=( 273,   76) bounds=[217, 45, 330, 108] | ⚡ Nguồn
+  #05 [CLICKABLE] center=( 478,   76) bounds=[359, 13, 597, 139] | View
+  #06             center=( 478,   76) bounds=[377, 45, 579, 108] | 🎛️ Thụ Động RLC
+  #07 [CLICKABLE] center=( 693,   76) bounds=[608, 13, 778, 139] | View
+  #08             center=( 693,   76) bounds=[626, 45, 760, 108] | 💡 Bán Dẫn
+  #09 [CLICKABLE] center=( 903,   76) bounds=[789, 13, 1018, 139] | View
+  #10             center=( 903,   76) bounds=[807, 45, 1000, 108] | 🔌 Cơ Điện & Tải
+  #11 [CLICKABLE] center=(1057,   13) bounds=[1029, 13, 1085, 14] | View
+  #12 [CLICKABLE] center=(1039,   77) bounds=[1010, 14, 1068, 140] | ↩
+  #13 [CLICKABLE] center=(1131,   77) bounds=[1068, 14, 1194, 140] | ↪
+  #14 [CLICKABLE] center=(1168,   76) bounds=[1139, 13, 1198, 139] | View
+  #15             center=(1196,   76) bounds=[1195, 45, 1198, 108] | -
+  #16 [CLICKABLE] center=(1227,   76) bounds=[1198, 13, 1256, 139] | View
+  #17             center=(1254,   76) bounds=[1253, 45, 1256, 108] | o
+  #18 [CLICKABLE] center=(1295,   76) bounds=[1256, 13, 1334, 139] | View
+  #19             center=(1319,   76) bounds=[1310, 45, 1328, 108] | +
+  #20 [CLICKABLE] center=(1389,   76) bounds=[1334, 13, 1445, 139] | View
+  #21             center=(1396,   76) bounds=[1367, 45, 1426, 108] | 🌐 VI
+  #22 [CLICKABLE] center=(1523,   76) bounds=[1445, 13, 1602, 139] | View
+  #23             center=(1528,   76) bounds=[1461, 45, 1595, 108] | 📤 Xuất File
+  #24 [CLICKABLE] center=(1655,   76) bounds=[1602, 13, 1709, 139] | View
+  #25             center=(1664,   76) bounds=[1630, 45, 1699, 108] | ▦ Vừa
+  #26 [CLICKABLE] center=(1763,   76) bounds=[1709, 13, 1817, 139] | View
+  #27             center=(1772,   76) bounds=[1731, 45, 1813, 108] | 📐 PCB
+  #28 [CLICKABLE] center=(1867,   76) bounds=[1817, 13, 1917, 139] | View
+  #29             center=(1880,   76) bounds=[1847, 45, 1913, 108] | 🧊 3D
+  #30 [CLICKABLE] center=(1975,   76) bounds=[1917, 13, 2034, 139] | View
+  #31             center=(1980,   76) bounds=[1947, 45, 2013, 108] | 📈 Đo
+  #32 [CLICKABLE] center=(2117,   76) bounds=[2034, 13, 2200, 139] | View
+  #33             center=(2125,   76) bounds=[2050, 45, 2200, 108] | ▶ MÔ PHỎNG
+  #34 [CLICKABLE] center=(2238,   76) bounds=[2200, 13, 2276, 139] | View
+  #35             center=(2261,   76) bounds=[2246, 45, 2276, 108] | 💾
+  #36 [CLICKABLE] center=(2338,   76) bounds=[2276, 13, 2400, 139] | View
+  #37             center=(2339,   76) bounds=[2326, 45, 2353, 108] | ✕
+  #38             center=( 225,  480) bounds=[196, 449, 255, 512] | VCC1
+  #39             center=( 248,  545) bounds=[242, 514, 255, 577] | 1
+  #40             center=( 480,  522) bounds=[465, 491, 495, 554] | Q1
+  #41             center=( 516,  545) bounds=[499, 514, 534, 577] | 1:B
+  #42             center=( 580,  519) bounds=[563, 488, 598, 551] | 2:C
+  #43             center=( 580,  585) bounds=[563, 554, 598, 617] | 3:E
+  #44             center=( 996,  452) bounds=[938, 421, 1054, 484] | R1: 470Ω
+  #45             center=( 932,  510) bounds=[926, 479, 939, 542] | 1
+  #46             center=( 996,  510) bounds=[990, 479, 1003, 542] | 2
+  #47             center=(1437,  448) bounds=[1358, 417, 1517, 480] | LED1: Green
+  #48             center=(1360,  510) bounds=[1343, 479, 1378, 542] | 1:A
+  #49             center=(1421,  510) bounds=[1404, 479, 1439, 542] | 2:K
+  #50             center=(1793,  437) bounds=[1778, 406, 1808, 469] | M1
+  #51             center=(1767,  510) bounds=[1761, 479, 1774, 542] | 1
+  #52             center=(1841,  510) bounds=[1835, 479, 1848, 542] | 2
+  #53             center=( 624,  865) bounds=[602, 834, 646, 897] | GND
+  #54             center=( 573,  849) bounds=[567, 818, 580, 881] | 1
+  #55             center=(2041,  725) bounds=[2019, 694, 2063, 757] | GND
+  #56             center=(1990,  709) bounds=[1984, 678, 1997, 741] | 1
+  #57             center=( 566, 1053) bounds=[21, 1027, 1111, 1080] | Chạm giữ linh kiện để mở Thuộc tính, Xoay [↻] hoặc Thùng rác [🗑️] | Chạm vào Net để xóa!
+  #58             center=(2182, 1053) bounds=[1985, 1027, 2379, 1080] | Pin-CAD v2.2 (7 LK | 7 Pin-Nets)

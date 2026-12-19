@@ -1,0 +1,67 @@
+﻿=== UI HIERARCHY DUMP (66 elements) -> D:\Android Studio\00_Pocket_APK_Runner\dumps\latest_ui.json ===
+  #00             center=(1200,  540) bounds=[0, 0, 2400, 1080] | android:id/content
+  #01 [CLICKABLE] center=( 102,   76) bounds=[16, 13, 188, 139] | View
+  #02             center=( 102,   76) bounds=[34, 45, 170, 108] | ☷ Tất cả LK
+  #03 [CLICKABLE] center=( 273,   76) bounds=[199, 13, 348, 139] | View
+  #04             center=( 273,   76) bounds=[217, 45, 330, 108] | ⚡ Nguồn
+  #05 [CLICKABLE] center=( 478,   76) bounds=[359, 13, 597, 139] | View
+  #06             center=( 478,   76) bounds=[377, 45, 579, 108] | 🎛️ Thụ Động RLC
+  #07 [CLICKABLE] center=( 693,   76) bounds=[608, 13, 778, 139] | View
+  #08             center=( 693,   76) bounds=[626, 45, 760, 108] | 💡 Bán Dẫn
+  #09 [CLICKABLE] center=( 903,   76) bounds=[789, 13, 1018, 139] | View
+  #10             center=( 903,   76) bounds=[807, 45, 1000, 108] | 🔌 Cơ Điện & Tải
+  #11 [CLICKABLE] center=(1084,   76) bounds=[1029, 13, 1139, 139] | View
+  #12             center=(1055,   76) bounds=[1047, 45, 1064, 108] | 📟 IC Analog & Nguồn
+  #13 [CLICKABLE] center=(1093,   77) bounds=[1064, 14, 1122, 140] | ↩
+  #14 [CLICKABLE] center=(1185,   77) bounds=[1122, 14, 1248, 140] | ↪
+  #15 [CLICKABLE] center=(1222,   76) bounds=[1193, 13, 1252, 139] | View
+  #16             center=(1250,   76) bounds=[1249, 45, 1252, 108] | -
+  #17 [CLICKABLE] center=(1281,   76) bounds=[1252, 13, 1310, 139] | View
+  #18             center=(1308,   76) bounds=[1307, 45, 1310, 108] | o
+  #19 [CLICKABLE] center=(1349,   76) bounds=[1310, 13, 1388, 139] | View
+  #20             center=(1373,   76) bounds=[1364, 45, 1382, 108] | +
+  #21 [CLICKABLE] center=(1443,   76) bounds=[1388, 13, 1499, 139] | View
+  #22             center=(1450,   76) bounds=[1421, 45, 1480, 108] | 🌐 VI
+  #23 [CLICKABLE] center=(1577,   76) bounds=[1499, 13, 1656, 139] | View
+  #24             center=(1582,   76) bounds=[1515, 45, 1649, 108] | 📤 Xuất File
+  #25 [CLICKABLE] center=(1709,   76) bounds=[1656, 13, 1763, 139] | View
+  #26             center=(1718,   76) bounds=[1684, 45, 1753, 108] | ▦ Vừa
+  #27 [CLICKABLE] center=(1817,   76) bounds=[1763, 13, 1871, 139] | View
+  #28             center=(1826,   76) bounds=[1785, 45, 1867, 108] | 📐 PCB
+  #29 [CLICKABLE] center=(1921,   76) bounds=[1871, 13, 1971, 139] | View
+  #30             center=(1934,   76) bounds=[1901, 45, 1967, 108] | 🧊 3D
+  #31 [CLICKABLE] center=(2029,   76) bounds=[1971, 13, 2088, 139] | View
+  #32             center=(2034,   76) bounds=[2001, 45, 2067, 108] | 📈 Đo
+  #33 [CLICKABLE] center=(2144,   76) bounds=[2088, 13, 2200, 139] | View
+  #34             center=(2152,   76) bounds=[2104, 45, 2200, 108] | ⏹ DỪNG
+  #35 [CLICKABLE] center=(2238,   76) bounds=[2200, 13, 2276, 139] | View
+  #36             center=(2261,   76) bounds=[2246, 45, 2276, 108] | 💾
+  #37 [CLICKABLE] center=(2338,   76) bounds=[2276, 13, 2400, 139] | View
+  #38             center=(2339,   76) bounds=[2326, 45, 2353, 108] | ✕
+  #39 [CLICKABLE] center=( 645,  685) bounds=[272, 528, 1018, 843] | View
+  #40             center=( 572,  559) bounds=[272, 528, 873, 591] | ⛔ SIM_NO_CONVERGENCE: Solver không hội tụ
+  #41             center=( 645,  654) bounds=[272, 591, 1018, 717] | Nguyên nhân: Newton-Raphson did not converge within max iterations
+  #42             center=( 645,  780) bounds=[272, 717, 1018, 843] | Cách xử lý: Kiểm tra node hở, nguồn chập, GND và model linh kiện; sau đó chạy lại DRC.
+  #43             center=( 225,  480) bounds=[196, 449, 255, 512] | VCC1
+  #44             center=( 248,  545) bounds=[242, 514, 255, 577] | 1
+  #45             center=( 480,  522) bounds=[465, 491, 495, 554] | Q1
+  #46             center=( 516,  545) bounds=[499, 514, 534, 577] | 1:B
+  #47             center=( 580,  519) bounds=[563, 488, 598, 551] | 2:C
+  #48             center=( 580,  585) bounds=[563, 554, 598, 617] | 3:E
+  #49             center=( 996,  452) bounds=[938, 421, 1054, 484] | R1: 470Ω
+  #50             center=( 932,  510) bounds=[926, 479, 939, 542] | 1
+  #51             center=( 996,  510) bounds=[990, 479, 1003, 542] | 2
+  #52             center=(1437,  448) bounds=[1358, 417, 1517, 480] | LED1: Green
+  #53             center=(1360,  510) bounds=[1343, 479, 1378, 542] | 1:A
+  #54             center=(1421,  510) bounds=[1404, 479, 1439, 542] | 2:K
+  #55             center=(1793,  437) bounds=[1778, 406, 1808, 469] | M1
+  #56             center=(1767,  510) bounds=[1761, 479, 1774, 542] | 1
+  #57             center=(1841,  510) bounds=[1835, 479, 1848, 542] | 2
+  #58             center=( 624,  865) bounds=[602, 834, 646, 897] | GND
+  #59             center=( 573,  849) bounds=[567, 818, 580, 881] | 1
+  #60             center=(2041,  725) bounds=[2019, 694, 2063, 757] | GND
+  #61             center=(1990,  709) bounds=[1984, 678, 1997, 741] | 1
+  #62             center=(1837,  806) bounds=[1676, 775, 1998, 838] | ⛔ SIMULATION INVALID
+  #63             center=(2004,  901) bounds=[1676, 838, 2332, 964] | Newton-Raphson không hội tụ — telemetry bị vô hiệu hóa
+  #64             center=( 476, 1053) bounds=[21, 1027, 931, 1080] | ⚠️ Lỗi hội tụ SPICE: Newton-Raphson did not converge within max iterations
+  #65             center=(2047, 1053) bounds=[1715, 1027, 2379, 1080] | Embedded C++17 MNA Solver: INVALID (7 LK | 7 Pin-Nets)

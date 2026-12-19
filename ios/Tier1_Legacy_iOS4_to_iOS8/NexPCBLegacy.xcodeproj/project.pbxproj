@@ -1,0 +1,277 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A928BECE76B33C5DEF7C222B /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 62D797EEE78340F4DD0E88B9 /* main.m */; };
+		F0ECB03577D568BB78C7B53C /* NexLegacyAppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = A32AAFE5E870152EABF1E263 /* NexLegacyAppDelegate.m */; };
+		2AD8D67A90EDDC90EF6DAF26 /* NexLegacyStylusTracker.m in Sources */ = {isa = PBXBuildFile; fileRef = C3BBBDBDA5F1126D229103F4 /* NexLegacyStylusTracker.m */; };
+		F074E7EC8A5F040D8F43437A /* NexLegacyViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 8ABBBA869A7E3AF4840E9EFC /* NexLegacyViewController.m */; };
+		8A807C3C5B52397E1C9B159B /* NexJsonLegacy.c in Sources */ = {isa = PBXBuildFile; fileRef = D3C07F92B40F1F961F2F773C /* NexJsonLegacy.c */; };
+		5D137449BE99FA82E07AE41F /* NexSpiceLegacy98.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DF5A351D1E940D2D28C6E093 /* NexSpiceLegacy98.cpp */; };
+		6F3671FABE51C3AAD5B1E015 /* nex_spice_c_api.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9D25067EC5E005F72A180F78 /* nex_spice_c_api.cpp */; };
+		965639E23E29F0F43FA9DECD /* nexpcb_tier1_ios4.html in Resources */ = {isa = PBXBuildFile; fileRef = 2E8FC691DA2D02A48129778C /* nexpcb_tier1_ios4.html */; };
+		FF190A9DC08FDDAAA4624048 /* Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = B161673C6BE1AAF1BD78A869 /* Icon.png */; };
+		8657C125632DB8F72FE3C45A /* Icon@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 8B0D33AE2D1E61A9C380F1DB /* Icon@2x.png */; };
+		AD527FB922B28B04DC4E96B2 /* Icon-72.png in Resources */ = {isa = PBXBuildFile; fileRef = E433E622D05D62BE73E0C2F5 /* Icon-72.png */; };
+		FCE2636D9D5812B0F6263BC6 /* Icon-72@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 793D75E3F2788D162788B921 /* Icon-72@2x.png */; };
+		030313545F1F06CD2D9E86F9 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B2DB6F3A7A3520281E974FE /* Foundation.framework */; };
+		BB3D8B976DDCE42A31D93865 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B06A1BDE55125EB1D167E986 /* UIKit.framework */; };
+		AB80A3336D032D641F50CA1F /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 80AA089E06CB669240BF1731 /* CoreGraphics.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		62D797EEE78340F4DD0E88B9 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = "main.m"; path = "Sources/main.m"; sourceTree = "<group>"; };
+		A32AAFE5E870152EABF1E263 /* NexLegacyAppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = "NexLegacyAppDelegate.m"; path = "Sources/NexLegacyAppDelegate.m"; sourceTree = "<group>"; };
+		C3BBBDBDA5F1126D229103F4 /* NexLegacyStylusTracker.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = "NexLegacyStylusTracker.m"; path = "Sources/NexLegacyStylusTracker.m"; sourceTree = "<group>"; };
+		8ABBBA869A7E3AF4840E9EFC /* NexLegacyViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = "NexLegacyViewController.m"; path = "Sources/NexLegacyViewController.m"; sourceTree = "<group>"; };
+		D3C07F92B40F1F961F2F773C /* NexJsonLegacy.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "NexJsonLegacy.c"; path = "../SharedCore/src/NexJsonLegacy.c"; sourceTree = "<group>"; };
+		DF5A351D1E940D2D28C6E093 /* NexSpiceLegacy98.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "NexSpiceLegacy98.cpp"; path = "../SharedCore/src/NexSpiceLegacy98.cpp"; sourceTree = "<group>"; };
+		9D25067EC5E005F72A180F78 /* nex_spice_c_api.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "nex_spice_c_api.cpp"; path = "../SharedCore/src/nex_spice_c_api.cpp"; sourceTree = "<group>"; };
+		2E8FC691DA2D02A48129778C /* nexpcb_tier1_ios4.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = "nexpcb_tier1_ios4.html"; path = "../build/Tier1_iOS4_to_iOS8/nexpcb_tier1_ios4.html"; sourceTree = "<group>"; };
+		B161673C6BE1AAF1BD78A869 /* Icon.png */ = {isa = PBXFileReference; lastKnownFileType = text; name = "Icon.png"; path = "Resources/Icons/Icon.png"; sourceTree = "<group>"; };
+		8B0D33AE2D1E61A9C380F1DB /* Icon@2x.png */ = {isa = PBXFileReference; lastKnownFileType = text; name = "Icon@2x.png"; path = "Resources/Icons/Icon@2x.png"; sourceTree = "<group>"; };
+		E433E622D05D62BE73E0C2F5 /* Icon-72.png */ = {isa = PBXFileReference; lastKnownFileType = text; name = "Icon-72.png"; path = "Resources/Icons/Icon-72.png"; sourceTree = "<group>"; };
+		793D75E3F2788D162788B921 /* Icon-72@2x.png */ = {isa = PBXFileReference; lastKnownFileType = text; name = "Icon-72@2x.png"; path = "Resources/Icons/Icon-72@2x.png"; sourceTree = "<group>"; };
+		9B2DB6F3A7A3520281E974FE /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = "Foundation.framework"; path = "System/Library/Frameworks/Foundation.framework"; sourceTree = SDKROOT; };
+		B06A1BDE55125EB1D167E986 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = "UIKit.framework"; path = "System/Library/Frameworks/UIKit.framework"; sourceTree = SDKROOT; };
+		80AA089E06CB669240BF1731 /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = "CoreGraphics.framework"; path = "System/Library/Frameworks/CoreGraphics.framework"; sourceTree = SDKROOT; };
+		51E26136711A877552AB49FD /* NexPCBLegacy.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "NexPCBLegacy.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		FE91481A3D925040309C02DC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				030313545F1F06CD2D9E86F9 /* Foundation.framework in Frameworks */,
+				BB3D8B976DDCE42A31D93865 /* UIKit.framework in Frameworks */,
+				AB80A3336D032D641F50CA1F /* CoreGraphics.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		BAC582468F4F3956ED49B2AB = {
+			isa = PBXGroup;
+			children = (
+				D210EF2EA7A33292AEB35469 /* Sources */,
+				C59C02E08E763E24DA8D6DEC /* Resources */,
+				07F5618BF410F0737F81CA50 /* Frameworks */,
+				139BEB091DD81C90D72D72D9 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		D210EF2EA7A33292AEB35469 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				62D797EEE78340F4DD0E88B9 /* main.m */,
+				A32AAFE5E870152EABF1E263 /* NexLegacyAppDelegate.m */,
+				C3BBBDBDA5F1126D229103F4 /* NexLegacyStylusTracker.m */,
+				8ABBBA869A7E3AF4840E9EFC /* NexLegacyViewController.m */,
+				D3C07F92B40F1F961F2F773C /* NexJsonLegacy.c */,
+				DF5A351D1E940D2D28C6E093 /* NexSpiceLegacy98.cpp */,
+				9D25067EC5E005F72A180F78 /* nex_spice_c_api.cpp */,
+			);
+			name = Sources;
+			sourceTree = "<group>";
+		};
+		C59C02E08E763E24DA8D6DEC /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				2E8FC691DA2D02A48129778C /* nexpcb_tier1_ios4.html */,
+				B161673C6BE1AAF1BD78A869 /* Icon.png */,
+				8B0D33AE2D1E61A9C380F1DB /* Icon@2x.png */,
+				E433E622D05D62BE73E0C2F5 /* Icon-72.png */,
+				793D75E3F2788D162788B921 /* Icon-72@2x.png */,
+			);
+			name = Resources;
+			sourceTree = "<group>";
+		};
+		07F5618BF410F0737F81CA50 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				9B2DB6F3A7A3520281E974FE /* Foundation.framework */,
+				B06A1BDE55125EB1D167E986 /* UIKit.framework */,
+				80AA089E06CB669240BF1731 /* CoreGraphics.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		139BEB091DD81C90D72D72D9 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				51E26136711A877552AB49FD /* NexPCBLegacy.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		7518EE243AFCD13DB5E27E6F /* NexPCBLegacy */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D74366D2AF0A7C1DB4366380 /* Build configuration list for PBXNativeTarget "NexPCBLegacy" */;
+			buildPhases = (
+				8C7655DD3C7EBEE960103FB1 /* Sources */,
+				FE91481A3D925040309C02DC /* Frameworks */,
+				14673A065BB1752D760F7BAC /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "NexPCBLegacy";
+			productName = "NexPCBLegacy";
+			productReference = 51E26136711A877552AB49FD /* NexPCBLegacy.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		75849521DFB44F834000A72C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 1500;
+			};
+			buildConfigurationList = 998693D939AE4D3A2B8E44AE /* Build configuration list for PBXProject "NexPCBLegacy" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				vi,
+			);
+			mainGroup = BAC582468F4F3956ED49B2AB;
+			productRefGroup = 139BEB091DD81C90D72D72D9 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				7518EE243AFCD13DB5E27E6F /* NexPCBLegacy */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		14673A065BB1752D760F7BAC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				965639E23E29F0F43FA9DECD /* nexpcb_tier1_ios4.html in Resources */,
+				FF190A9DC08FDDAAA4624048 /* Icon.png in Resources */,
+				8657C125632DB8F72FE3C45A /* Icon@2x.png in Resources */,
+				AD527FB922B28B04DC4E96B2 /* Icon-72.png in Resources */,
+				FCE2636D9D5812B0F6263BC6 /* Icon-72@2x.png in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		8C7655DD3C7EBEE960103FB1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A928BECE76B33C5DEF7C222B /* main.m in Sources */,
+				F0ECB03577D568BB78C7B53C /* NexLegacyAppDelegate.m in Sources */,
+				2AD8D67A90EDDC90EF6DAF26 /* NexLegacyStylusTracker.m in Sources */,
+				F074E7EC8A5F040D8F43437A /* NexLegacyViewController.m in Sources */,
+				8A807C3C5B52397E1C9B159B /* NexJsonLegacy.c in Sources */,
+				5D137449BE99FA82E07AE41F /* NexSpiceLegacy98.cpp in Sources */,
+				6F3671FABE51C3AAD5B1E015 /* nex_spice_c_api.cpp in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		1F1894091CC763CAD7EF019E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++98";
+				CLANG_ENABLE_OBJC_ARC = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 4.0;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		952B8E91FBE060FF1E97DA89 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++98";
+				CLANG_ENABLE_OBJC_ARC = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 4.0;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		098A2B0A123EE4ED36FA1F38 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++98";
+				CLANG_ENABLE_OBJC_ARC = NO;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"../SharedCore/include",
+					"../../android_app/app/src/main/cpp",
+				);
+				INFOPLIST_FILE = "Resources/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 4.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.nexpcb.pro.legacy.ios4";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		420CD3D38F14631B10EB6636 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++98";
+				CLANG_ENABLE_OBJC_ARC = NO;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"../SharedCore/include",
+					"../../android_app/app/src/main/cpp",
+				);
+				INFOPLIST_FILE = "Resources/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 4.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.nexpcb.pro.legacy.ios4";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		998693D939AE4D3A2B8E44AE /* Build configuration list for PBXProject "NexPCBLegacy" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1F1894091CC763CAD7EF019E /* Debug */,
+				952B8E91FBE060FF1E97DA89 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D74366D2AF0A7C1DB4366380 /* Build configuration list for PBXNativeTarget "NexPCBLegacy" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				098A2B0A123EE4ED36FA1F38 /* Debug */,
+				420CD3D38F14631B10EB6636 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 75849521DFB44F834000A72C /* Project object */;
+}

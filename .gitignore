@@ -1,0 +1,32 @@
+# Signing keys & local environment secrets (NEVER commit!)
+local.properties
+keystore.properties
+*.jks
+*.keystore
+*.p12
+*.pem
+*.mobileprovision
+
+# Gradle & Android build artifacts
+.gradle/
+/build/
+android_app/.gradle/
+android_app/build/
+android_app/app/build/
+android_app/app/.cxx/
+*.apk
+*.aab
+*.ap_
+
+# Temporary iOS intermediate build directories & local downloaded IPA cache
+ios/build/*/ipa_output/
+ios/dist_ipa/
+DerivedData/
+
+# IDE & OS
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
