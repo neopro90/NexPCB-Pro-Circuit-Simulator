@@ -165,7 +165,7 @@ void AvrVm::push16(uint16_t val) {
 
 uint16_t AvrVm::pop16() {
     uint16_t sp = getSp();
-    if (sp + 2 < SRAM_SIZE_BYTES) {
+    if (static_cast<size_t>(sp) + 2u < SRAM_SIZE_BYTES) {
         setSp(sp + 2);
         return static_cast<uint16_t>((m_mem[sp + 1] << 8) | m_mem[sp + 2]);
     }
