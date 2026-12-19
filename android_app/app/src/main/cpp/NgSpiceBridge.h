@@ -33,7 +33,7 @@ private:
     using FnCirc = int (*)(const char**);
     using FnGetVecInfo = void* (*)(const char*);
 
-#ifndef _WIN32
+#if !defined(_WIN32) && !defined(__APPLE__)
     void* m_handle = nullptr;
     bool m_initialized = false;
     FnInit m_fnInit = nullptr;
