@@ -18,10 +18,10 @@ SDK_PATH="$(xcrun --sdk iphoneos --show-sdk-path)"
 CLANGXX_BIN="$(xcrun --sdk iphoneos --find clang++)"
 
 ARCH_FLAGS="-arch arm64"
-if "${CLANGXX_BIN}" -arch armv7 -isysroot "${SDK_PATH}" -x c++ -c /dev/null -o /tmp/nex_v7_probe.o 2>/dev/null; then
+if printf "int main(){return 0;}\n" | "${CLANGXX_BIN}" -arch armv7 -isysroot "${SDK_PATH}" -miphoneos-version-min=9.0 -x c++ - -o /tmp/nex_v7_probe 2>/dev/null; then
     ARCH_FLAGS="-arch armv7 -arch arm64"
-    rm -f /tmp/nex_v7_probe.o
 fi
+rm -f /tmp/nex_v7_probe
 
 DEPLOY_TARGET="${IPHONEOS_DEPLOYMENT_TARGET:-9.0}"
 # Probe lowest deployment target supported by the active Xcode SDK linker (9.0 on Xcode <=14; 12.0 on Xcode 15/16)

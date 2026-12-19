@@ -22,10 +22,13 @@ CLANGXX_BIN="$(xcrun --sdk iphoneos --find clang++)"
 
 ARCH_FLAGS=""
 for CAND_ARCH in armv6 armv7 arm64; do
-    if "${CLANG_BIN}" -arch "${CAND_ARCH}" -isysroot "${SDK_PATH}" -x c -c /dev/null -o "/tmp/nex_${CAND_ARCH}_probe.o" 2>/dev/null; then
-        ARCH_FLAGS="${ARCH_FLAGS} -arch ${CAND_ARCH}"
-        rm -f "/tmp/nex_${CAND_ARCH}_probe.o"
-    fi
+    for PROBE_MIN in 4.3 9.0 12.0; do
+        if printf "int main(){return 0;}\n" | "${CLANG_BIN}" -arch "${CAND_ARCH}" -isysroot "${SDK_PATH}" -miphoneos-version-min="${PROBE_MIN}" -x c - -o "/tmp/nex_${CAND_ARCH}_probe" 2>/dev/null; then
+            ARCH_FLAGS="${ARCH_FLAGS} -arch ${CAND_ARCH}"
+            rm -f "/tmp/nex_${CAND_ARCH}_probe"
+            break
+        fi
+    done
 done
 if [ -z "${ARCH_FLAGS}" ]; then
     ARCH_FLAGS="-arch arm64"
